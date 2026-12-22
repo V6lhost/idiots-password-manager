@@ -106,6 +106,19 @@
        </widget>
       </item>
       <item>
+       <widget class="QRadioButton" name="uppercaseToggle">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="text">
+         <string>Uppercase Mixed</string>
+        </property>
+        <property name="autoExclusive">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
        <widget class="QPushButton" name="copyButton">
         <property name="maximumSize">
          <size>
