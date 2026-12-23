@@ -83,7 +83,10 @@ class MainWindow(QMainWindow):
             self.calculate_password()
 
     def connect_ui_events(self):
-        self.calculateButton.clicked.connect(self.calculate_password)
+        self.passwordInput.textChanged.connect(self.calculate_password)
+        self.urlInput.textChanged.connect(self.calculate_password)
+        self.usernameInput.textChanged.connect(self.calculate_password)
+
         self.copyButton.clicked.connect(self.copy_password)
         self.uppercaseCheckBox.toggled.connect(self.mix_cases)
 
