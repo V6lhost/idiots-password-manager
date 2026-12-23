@@ -56,9 +56,9 @@ class MainWindow(QMainWindow):
 
         self.calculatedPassword.setText(calculated_password.hexdigest())
 
-        self.uppercaseToggle.setEnabled(True)
+        self.uppercaseCheckBox.setEnabled(True)
 
-        if self.uppercaseToggle.isChecked():
+        if self.uppercaseCheckBox.isChecked():
             self.mix_cases()
 
     def copy_password(self):
@@ -67,7 +67,7 @@ class MainWindow(QMainWindow):
             
     # this is not something will increase security, just makes one char uppercase and next one lowercase. and clearly is not the perfect algorithm to do that.
     def mix_cases(self):
-        if self.uppercaseToggle.isChecked():
+        if self.uppercaseCheckBox.isChecked():
             password = self.calculatedPassword.text()
             uppercase_password = password.upper()
             mixed_password = ""
@@ -85,7 +85,7 @@ class MainWindow(QMainWindow):
     def connect_ui_events(self):
         self.calculateButton.clicked.connect(self.calculate_password)
         self.copyButton.clicked.connect(self.copy_password)
-        self.uppercaseToggle.toggled.connect(self.mix_cases)
+        self.uppercaseCheckBox.toggled.connect(self.mix_cases)
 
 if __name__ == "__main__":
     signal.signal(signal.SIGINT, signal.SIG_DFL) # Handle CTRL+C interrupt
